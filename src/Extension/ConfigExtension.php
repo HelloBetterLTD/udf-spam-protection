@@ -2,14 +2,14 @@
 
 namespace SilverStripers\UDFSpamProtection\Extension;
 
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\TextareaField;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\DataExtension;
 
-class ConfigExtension extends DataExtension
+class ConfigExtension extends Extension
 {
 
     const PER_MINUTE = 'PER_MINUTE';
@@ -28,7 +28,6 @@ class ConfigExtension extends DataExtension
 
     public function updateCMSFields(FieldList $fields)
     {
-        parent::updateCMSFields($fields);
         $fields->addFieldsToTab('Root.SpamSettings', [
             HeaderField::create('SpamSettings', 'Spam Settings'),
             TextareaField::create('BlockedEmailAddresses', 'Block Email addresses')

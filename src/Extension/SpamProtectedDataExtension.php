@@ -3,12 +3,12 @@
 namespace SilverStripers\UDFSpamProtection\Extension;
 
 use SilverStripe\Control\Controller;
+use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\TextareaField;
-use SilverStripe\ORM\DataExtension;
 
-class SpamProtectedDataExtension extends DataExtension
+class SpamProtectedDataExtension extends Extension
 {
 
     private static $db = [
@@ -38,7 +38,7 @@ class SpamProtectedDataExtension extends DataExtension
     public function onBeforeWrite()
     {
         $form = $this->owner;
-        if (empty($form->IPAddress) && Controller::has_curr() && ($controller = Controller::curr())) {
+        if (empty($form->IPAddress) && Controller::curr() && ($controller = Controller::curr())) {
             $form->IPAddress = $controller->getRequest()->getIP();
         }
     }

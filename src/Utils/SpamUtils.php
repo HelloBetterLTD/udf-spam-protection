@@ -6,13 +6,9 @@ use SilverStripe\Control\Controller;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\Core\Injector\Injector;
-use SilverStripe\ORM\FieldType\DBDatetime;
 use SilverStripe\SiteConfig\SiteConfig;
 use SilverStripe\UserForms\Extension\UserFormFieldEditorExtension;
-use SilverStripe\UserForms\Model\EditableFormField\EditableEmailField;
 use SilverStripe\UserForms\Model\Submission\SubmittedForm;
-use SilverStripe\UserForms\Model\Submission\SubmittedFormField;
-use SilverStripers\UDFSpamProtection\Extension\ConfigExtension;
 
 class SpamUtils
 {
@@ -140,7 +136,7 @@ class SpamUtils
 
     protected function getIpAddress() : ?string
     {
-        if (Controller::has_curr()) {
+        if (Controller::curr()) {
             $controller = Controller::curr();
             return $controller->getRequest()->getIP();
         }

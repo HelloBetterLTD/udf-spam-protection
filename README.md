@@ -15,7 +15,7 @@ composer require silverstripers/udf-spam-protection dev-master
 
 ## Requirements
 
-1. Silverstripe 4+
+1. Silverstripe 6+
 2. Silverstripe Userforms
 
 ## Usage 

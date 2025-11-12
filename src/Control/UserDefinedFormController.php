@@ -2,26 +2,20 @@
 
 namespace SilverStripers\UDFSpamProtection\Control;
 
-use Psr\Log\LoggerInterface;
 use SilverStripe\AssetAdmin\Controller\AssetAdmin;
 use SilverStripe\Assets\File;
+use SilverStripe\Assets\Storage\AssetContainer;
 use SilverStripe\Assets\Upload;
 use SilverStripe\Control\Controller;
-use SilverStripe\Control\Email\Email;
 use SilverStripe\Control\HTTPResponse;
-use SilverStripe\Core\Injector\Injector;
+use SilverStripe\Core\Validation\ValidationException;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\Form;
-use SilverStripe\ORM\ArrayList;
-use SilverStripe\ORM\ValidationException;
-use SilverStripe\ORM\ValidationResult;
 use SilverStripe\Security\Security;
 use SilverStripe\UserForms\Control\UserDefinedFormController as SS_UserDefinedFormController;
 use SilverStripe\UserForms\Extension\UserFormFileExtension;
 use SilverStripe\UserForms\Model\EditableFormField\EditableFileField;
-use SilverStripe\UserForms\Model\Submission\SubmittedFileField;
 use SilverStripe\UserForms\Model\Submission\SubmittedForm;
-use SilverStripe\View\SSViewer;
-use SilverStripers\UDFSpamProtection\Utils\SpamUtils;
 use SilverStripers\UDFSpamProtection\Utils\UDFSpamUtils;
 
 class UserDefinedFormController extends SS_UserDefinedFormController

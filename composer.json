@@ -2,7 +2,12 @@
     "name": "silverstripers/udf-spam-protection",
     "description": "UDF spam protection",
     "type": "silverstripe-vendormodule",
-    "keywords": ["silverstripe", "elemental", "full text", "search"],
+    "keywords": [
+        "silverstripe",
+        "elemental",
+        "full text",
+        "search"
+    ],
     "license": "BSD-3-Clause",
     "authors": [
         {
@@ -11,8 +16,11 @@
         }
     ],
     "minimum-stability": "dev",
-	"prefer-stable": true,
+    "prefer-stable": true,
     "require": {
+        "silverstripe/recipe-plugin": "^2",
+        "silverstripe/vendor-plugin": "^3",
+        "silverstripe/recipe-cms": "^6",
         "silverstripe/userforms": "*"
     },
     "autoload": {
@@ -21,9 +29,27 @@
         }
     },
     "extra": {
-        "expose": [
+        "expose": [],
+        "installer-name": "udf-spam-protection",
+        "project-files-installed": [
+            ".htaccess",
+            "app/.htaccess",
+            "app/_config/mimevalidator.yml",
+            "app/_config/mysite.yml",
+            "app/src/Page.php",
+            "app/src/PageController.php"
         ],
-        "installer-name": "udf-spam-protection"
+        "public-files-installed": [
+            ".htaccess",
+            "index.php",
+            "web.config"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true
+        }
     }
-
 }

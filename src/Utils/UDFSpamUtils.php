@@ -6,7 +6,6 @@ use SilverStripe\ORM\FieldType\DBDatetime;
 use SilverStripe\SiteConfig\SiteConfig;
 use SilverStripe\UserForms\Model\EditableFormField\EditableEmailField;
 use SilverStripe\UserForms\Model\Submission\SubmittedForm;
-use SilverStripe\UserForms\Model\UserDefinedForm;
 use SilverStripers\UDFSpamProtection\Extension\ConfigExtension;
 
 class UDFSpamUtils extends SpamUtils

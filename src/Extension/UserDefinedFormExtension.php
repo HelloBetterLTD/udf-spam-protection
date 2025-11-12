@@ -5,10 +5,8 @@ namespace SilverStripers\UDFSpamProtection\Extension;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\GridField\GridField;
-use SilverStripe\ORM\ArrayList;
-use SilverStripe\ORM\DataExtension;
 
-class UserDefinedFormExtension extends DataExtension
+class UserDefinedFormExtension extends Extension
 {
 
     private static $is_processing_spam = false;
